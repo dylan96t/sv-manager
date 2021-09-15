@@ -28,7 +28,7 @@ install_validator () {
   ansible-galaxy collection install ansible.posix
   ansible-galaxy collection install community.general
 
-  echo "Downloading Solana validator manager"
+  echo "Downloading Solana validator manager version $1"
   cmd="https://github.com/mfactory-lab/sv-manager/archive/refs/tags/$1.zip"
   echo "starting $cmd"
   curl -fsSL "$cmd" --output sv_manager.zip
@@ -79,13 +79,13 @@ install_validator () {
   echo "### 'Uninstall ansible ###"
 
   $pkg_manager remove ansible --yes
-  
+
   echo "### Check your dashboard: https://solana.thevalidators.io/d/e-8yEOXMwerfwe/solana-monitoring-v1-0?&var-server=$VALIDATOR_NAME"
 
 }
 
 version=${1:-latest}
-echo "installing version: $version"
+echo "installing sv manager version $sv_version"
 echo "This script will bootstrap a Solana validator node. Proceed?"
 select yn in "Yes" "No"; do
     case $yn in
